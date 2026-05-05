@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portfolio Fotogrametría 3D – Dronessence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0e0e0e;color:#f0f0ec}
+.hero{background:linear-gradient(135deg,#0e0e0e 0%,#1a1a2e 50%,#16213e 100%);min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:60px 40px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,240,70,.08),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.tag{background:#c8f046;color:#0e0e0e;font-size:.7rem;font-weight:800;padding:5px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:24px;display:inline-block}
+.hero h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+.hero h1 span{color:#c8f046}
+.hero p{font-size:1.1rem;color:#aaa;max-width:600px;line-height:1.7;margin-bottom:40px}
+.hero-meta{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.hero-meta div{text-align:center}
+.hero-meta .num{font-size:2.2rem;font-weight:900;color:#c8f046}
+.hero-meta .lbl{font-size:.75rem;color:#666;text-transform:uppercase;letter-spacing:.5px}
+.section{padding:80px 40px;max-width:1200px;margin:0 auto}
+.section-label{font-size:.7rem;font-weight:700;color:#c8f046;text-transform:uppercase;letter-spacing:2px;margin-bottom:8px}
+.section-title{font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:48px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px}
+.project-card{background:#161616;border-radius:16px;overflow:hidden;border:1px solid #222;transition:transform .2s,border-color .2s}
+.project-card:hover{transform:translateY(-4px);border-color:#c8f046}
+.card-header{background:linear-gradient(135deg,#1a1a2e,#16213e);padding:32px 28px 24px;position:relative}
+.card-num{font-size:5rem;font-weight:900;color:rgba(200,240,70,.08);position:absolute;top:10px;right:20px;line-height:1}
+.card-badge{background:rgba(200,240,70,.12);border:1px solid rgba(200,240,70,.3);color:#c8f046;font-size:.65rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;display:inline-block}
+.card-title{font-size:1.3rem;font-weight:800;color:#f0f0ec;margin-bottom:6px;letter-spacing:-.5px}
+.card-body{padding:24px 28px}
+.card-desc{font-size:.88rem;color:#888;line-height:1.7;margin-bottom:20px}
+.deliverables{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.del-item{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#ccc}
+.del-item::before{content:'→';color:#c8f046;font-weight:700;flex-shrink:0}
+.links-section{border-top:1px solid #222;padding-top:16px}
+.links-title{font-size:.65rem;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.link-btn{display:inline-flex;align-items:center;gap:6px;background:#1e1e1e;border:1px solid #333;color:#c8f046;font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:6px;text-decoration:none;margin:3px 3px 3px 0;transition:background .15s}
+.link-btn:hover{background:#2a2a2a}
+.link-btn.photos{color:#fff;border-color:#444}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:8px}
+.service-card{background:#161616;border:1px solid #222;border-radius:12px;padding:28px 24px}
+.service-icon{font-size:2rem;margin-bottom:14px}
+.service-title{font-size:.95rem;font-weight:700;margin-bottom:8px;color:#f0f0ec}
+.service-desc{font-size:.8rem;color:#666;line-height:1.65}
+.formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fmt{background:#1e1e1e;border:1px solid #333;color:#aaa;font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:6px;font-family:monospace}
+.contact-section{background:linear-gradient(135deg,#0e1a0e,#0a1628);border:1px solid #1e3a1e;border-radius:20px;padding:60px 40px;text-align:center;margin:0 40px 80px}
+.contact-section h2{font-size:2rem;font-weight:800;margin-bottom:12px;letter-spacing:-1px}
+.contact-section p{color:#888;margin-bottom:32px;font-size:.95rem}
+.contact-grid{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+.contact-item{text-align:center}
+.contact-item .val{font-size:.95rem;color:#c8f046;font-weight:600}
+.contact-item .key{font-size:.7rem;color:#555;margin-top:3px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#2a2a2a,transparent);margin:0 40px}
+.client-note{background:#161616;border:1px solid #222;border-radius:12px;padding:24px 28px;margin-bottom:48px;border-left:4px solid #c8f046}
+.client-note p{font-size:.88rem;color:#888;line-height:1.7}
+.client-note strong{color:#c8f046}
+@media print{
+  body{background:#fff;color:#000}
+  .hero{background:#000;min-height:auto;padding:40px}
+  .project-card,.card-header{background:#f5f5f5!important;border-color:#ddd!important}
+  .card-body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="tag">Portfolio 2026</span>
+  <h1>Fotogrametria 3D<br><span>d'Alta Precisió</span></h1>
+  <p>Models tridimensionals, nubes de punts i gemels digitals generats amb dron i tecnologia Polycam per a documentació, planificació i presentació de projectes.</p>
+  <div class="hero-meta">
+    <div><div class="num">6+</div><div class="lbl">Projectes completats</div></div>
+    <div><div class="num">3</div><div class="lbl">Sessions de vol</div></div>
+    <div><div class="num">2</div><div class="lbl">Formats de lliurament</div></div>
+    <div><div class="num">∞</div><div class="lbl">Usos del model 3D</div></div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Projectes realitzats</div>
+  <div class="section-title">Tots els treballs</div>
+
+  <div class="client-note">
+    <p>Tots els models es lliuren en <strong>dos formats</strong>: versió de visualització realista (Gaussian Splat) per a presentacions i revisions visuals, i versió en malla 3D editable (Mesh) per a integració en software de disseny. Arxius disponibles en <strong>OBJ, FBX, STL, GLTF</strong> sota petició.</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- GOLF / VILLAGE -->
+    <div class="project-card">
+      <div class="card-header">
+        <span class="card-num">01</span>
+        <div class="card-badge">Escenari de Joc · Camp de Golf</div>
+        <div class="card-title">Golf Village</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Digitalització completa d'un escenari de camp de golf reconvertit en zona de joc tàctic. Model d'alta fidelitat visual amb vegetació i estructures capturat des de l'aire.</p>
+        <div class="deliverables">
+          <div class="del-item">Model Gaussian Splat (visualització realista)</div>
+          <div class="del-item">Malla 3D editable per a software de disseny</div>
+          <div class="del-item">Àlbum fotogràfic complet amb dron</div>
+        </div>
+        <div class="links-section">
+          <div class="links-title">🔗 Accés als lliuraments</div>
+          <a class="link-btn" href="https://poly.cam/capture/5e4e8d94-511f-4ed8-b9a3-81e4e946b966" target="_blank">▶ Model Realista</a>
+          <a class="link-btn" href="https://poly.cam/capture/e2f1c98c-2f9d-4ccb-b43a-ec4cc6b371db" target="_blank">⬡ Malla 3D</a>
+          <a class="link-btn photos" href="https://photos.app.goo.gl/Tt9zYXuMps5W4zVi7" target="_blank">📷 Fotos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATTLE 1 -->
+    <div class="project-card">
+      <div class="card-header">
+        <span class="card-num">02</span>
+        <div class="card-badge">Escenari de Combat · Opció A</div>
+        <div class="card-title">Option Battle 1</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Primera opció d'escenari de batalla tàctica. Captura fotogramètrica des de dron de la zona de combat amb tots els elements i estructures de l'escenari.</p>
+        <div class="deliverables">
+          <div class="del-item">Model Gaussian Splat (visualització realista)</div>
+          <div class="del-item">Malla 3D editable per a software de disseny</div>
+          <div class="del-item">Àlbum fotogràfic complet amb dron</div>
+        </div>
+        <div class="links-section">
+          <div class="links-title">🔗 Accés als lliuraments</div>
+          <a class="link-btn" href="https://poly.cam/capture/5f2073bf-5df6-40ec-83cf-571ef2c751d3" target="_blank">▶ Model Realista</a>
+          <a class="link-btn" href="https://poly.cam/capture/7ef96f64-8cbc-4479-81fa-b2f1017029b6" target="_blank">⬡ Malla 3D</a>
+          <a class="link-btn photos" href="https://photos.app.goo.gl/khhvLVN9B4cvqUwy8" target="_blank">📷 Fotos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BATTLE 2 -->
+    <div class="project-card">
+      <div class="card-header">
+        <span class="card-num">03</span>
+        <div class="card-badge">Escenari de Combat · Opció B</div>
+        <div class="card-title">Option Battle 2</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Segona opció d'escenari de batalla. Digitalització d'una zona alternativa per a la comparativa i elecció definitiva del terreny de joc tàctic.</p>
+        <div class="deliverables">
+          <div class="del-item">Model Gaussian Splat (visualització realista)</div>
+          <div class="del-item">Malla 3D editable per a software de disseny</div>
+        </div>
+        <div class="links-section">
+          <div class="links-title">🔗 Accés als lliuraments</div>
+          <a class="link-btn" href="https://poly.cam/capture/c38fecd8-74a4-4a3c-8cf9-41eef5eee4a2" target="_blank">▶ Model Realista</a>
+          <a class="link-btn" href="https://poly.cam/capture/54f04940-e417-42a1-adff-b922633dae93" target="_blank">⬡ Malla 3D</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- STRONGHOLM SIEGE -->
+    <div class="project-card">
+      <div class="card-header">
+        <span class="card-num">04</span>
+        <div class="card-badge">Escenari Medieval · Setge</div>
+        <div class="card-title">Strongholm Siege</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Digitalització de l'escenari de setge medieval Strongholm. Captura completa del recinte defensiu, muralles i estructures per a planificació i recreació del combat.</p>
+        <div class="deliverables">
+          <div class="del-item">Model Gaussian Splat (visualització realista)</div>
+          <div class="del-item">Malla 3D editable per a software de disseny</div>
+          <div class="del-item">Àlbum fotogràfic complet amb dron</div>
+        </div>
+        <div class="links-section">
+          <div class="links-title">🔗 Accés als lliuraments</div>
+          <a class="link-btn" href="https://poly.cam/capture/275d0a8d-fa62-49ea-a4b9-9ee8d1ec9a08" target="_blank">▶ Model Realista</a>
+          <a class="link-btn" href="https://poly.cam/capture/27e1b699-40b8-4565-b343-d65ca7fcd345" target="_blank">⬡ Malla 3D</a>
+          <a class="link-btn photos" href="https://photos.app.goo.gl/us4asMXViSJXqYtN9" target="_blank">📷 Fotos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROMAN CAMP -->
+    <div class="project-card">
+      <div class="card-header">
+        <span class="card-num">05</span>
+        <div class="card-badge">Camp Romà · Zona d'Entrenament</div>
+        <div class="card-title">Roman Camp</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Documentació fotogramètrica del camp romà d'entrenament. Dues sessions de vol: captura estàndard i versió allargada (Roman Camp Long) per a la zona perimetral completa.</p>
+        <div class="deliverables">
+          <div class="del-item">Model Gaussian Splat (visualització realista)</div>
+          <div class="del-item">Malla 3D editable per a software de disseny</div>
+          <div class="del-item">Versió extesa (Roman Camp Long)</div>
+          <div class="del-item">Àlbum fotogràfic complet amb dron</div>
+        </div>
+        <div class="links-section">
+          <div class="links-title">🔗 Accés als lliuraments</div>
+          <a class="link-btn" href="https://poly.cam/capture/2fbb2cef-e648-46f0-b707-826ee86adc9f" target="_blank">▶ Model Realista</a>
+          <a class="link-btn" href="https://poly.cam/capture/9d9dedcd-05a5-47ec-9de2-ed283a5bc729" target="_blank">⬡ Malla 3D</a>
+          <a class="link-btn" href="https://poly.cam/capture/2d5b2845-7f54-420f-9c87-2d671a5181a4" target="_blank">⬡ Malla Long</a>
+          <a class="link-btn photos" href="https://photos.app.goo.gl/Ewrap2kV5cvgv1Xb8" target="_blank">📷 Fotos</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- COVES CAN SINGLA -->
+    <div class="project-card">
+      <div class="card-header">
+        <span class="card-num">06</span>
+        <div class="card-badge">Patrimoni · Coves i Espai Exterior</div>
+        <div class="card-title">Coves Can Singla</div>
+      </div>
+      <div class="card-body">
+        <p class="card-desc">Digitalització patrimonial de les Coves Can Singla: captura de les cavitats naturals, l'espai de les escales i l'àrea exterior de Can Singla. Tres models independents per a documentació completa del conjunt.</p>
+        <div class="deliverables">
+          <div class="del-item">Model 3D de les coves (interior)</div>
+          <div class="del-item">Model 3D espai de les escales</div>
+          <div class="del-item">Model 3D Can Singla (exterior)</div>
+          <div class="del-item">Arxius en OBJ, FBX, STL, GLTF disponibles</div>
+        </div>
+        <div class="links-section">
+          <div class="links-title">🔗 Accés als lliuraments</div>
+          <a class="link-btn" href="https://poly.cam/capture/ed89e042-75cd-4581-a1e8-3409589e6bbe" target="_blank">▶ Coves</a>
+          <a class="link-btn" href="https://poly.cam/capture/E5823DA8-F9B1-44C1-A7C1-AA650DFC6AC2" target="_blank">▶ Escales</a>
+          <a class="link-btn" href="https://poly.cam/capture/aad8ef9d-7be3-4283-a366-9a1c69427790" target="_blank">▶ Can Singla</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<div class="section">
+  <div class="section-label">Capacitats tècniques</div>
+  <div class="section-title">Què pots demanar</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🚁</div>
+      <div class="service-title">Vol fotogramètric amb dron</div>
+      <div class="service-desc">Captura aèria sistemàtica de qualsevol espai exterior. Cobertura completa en una sola sessió de vol, amb solapament d'imatges professional.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <div class="service-title">Model 3D navegable</div>
+      <div class="service-desc">Visor 3D interactiu accessible des de qualsevol navegador sense instal·lar res. Compartible per link amb qualsevol persona de l'equip.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⬡</div>
+      <div class="service-title">Malla 3D editable</div>
+      <div class="service-desc">Arxius compatibles amb tots els programes de disseny i videojocs.</div>
+      <div class="formats">
+        <span class="fmt">OBJ</span><span class="fmt">FBX</span><span class="fmt">STL</span><span class="fmt">GLTF</span><span class="fmt">PLY</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📐</div>
+      <div class="service-title">Model a escala real</div>
+      <div class="service-desc">Versió del model amb mètriques correctes i georreferenciació. Permet prendre mesures reals directament sobre el model 3D sense tornar al lloc.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📷</div>
+      <div class="service-title">Àlbum fotogràfic aeri</div>
+      <div class="service-desc">Fotografia d'alta resolució des de l'aire de tot l'espai: vistes cenitals, perspectives obliquas i cobertura completa del perímetre.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗺️</div>
+      <div class="service-title">Ortofoto i planimetria</div>
+      <div class="service-desc">Vista vertical perfecta de l'espai, com un mapa d'alta resolució. Útil per a planificació, delimitació de zones i documentació oficial.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <div class="tag" style="margin-bottom:20px">Contacte</div>
+  <h2>Vols un model del teu projecte?</h2>
+  <p>Explica'm l'espai que vols digitalitzar i en 24h et confirmo disponibilitat i preu.</p>
+  <div class="contact-grid">
+    <div class="contact-item"><div class="val">Albert Pedret</div><div class="key">Especialista en Fotogrametria</div></div>
+    <div class="contact-item"><div class="val">albertpedretgim@gmail.com</div><div class="key">Email</div></div>
+    <div class="contact-item"><div class="val">dronessence.netlify.app</div><div class="key">Web</div></div>
+    <div class="contact-item"><div class="val">Barcelona</div><div class="key">Ubicació</div></div>
+  </div>
+</div>
+
+</body>
+</html>
